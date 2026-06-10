@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Devraj Kadam · Business Consultant · Strategy, Operations, Systems</title>
+<meta name="description" content="Devraj Kadam is a business consultant specialising in strategy, operations and systems transformation. ₹18 Cr+ revenue impact, 50+ systems built, 15+ industries served.">
+<meta property="og:title" content="Devraj Kadam · Business Consultant">
+<meta property="og:description" content="Identify the problem. Design the solution. Build the system that solves it. ₹18 Cr+ revenue impact delivered.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --panel:#0E1117;
+  --glass:rgba(255,255,255,.08);
+  --glass-soft:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.2);
+  --white:#FFFFFF;
+  --dim:rgba(255,255,255,.55);
+  --faint:rgba(255,255,255,.35);
+  --data:#7DD3FC;
+  --data-dim:rgba(125,211,252,.14);
+  --success:#22C55E;
+  --fail:#F87171;
+  --display:'Inter Tight',sans-serif;
+  --body:'Satoshi',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:var(--body);font-size:17px;line-height:1.65;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--data);color:#04121C}
+a{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 30px}
+section{position:relative;padding:140px 0}
+
+/* ============ PRELOADER ============ */
+#pre{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:28px;
+  transition:opacity .7s ease,visibility .7s}
+#pre.done{opacity:0;visibility:hidden}
+.pre-mark{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em}
+.pre-mark i{font-style:normal;color:var(--data)}
+.pre-track{width:220px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.pre-track span{position:absolute;inset:0;background:var(--data);transform:scaleX(0);transform-origin:left}
+.pre-status{font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--faint)}
+
+/* ============ CURSOR ============ */
+#cDot,#cRing{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%)}
+#cDot{width:5px;height:5px;background:var(--data)}
+#cRing{width:34px;height:34px;border:1px solid rgba(125,211,252,.4);
+  transition:width .3s,height .3s,background .3s,border-color .3s}
+#cRing.hot{width:62px;height:62px;background:rgba(125,211,252,.07);border-color:var(--data)}
+@media(hover:none){#cDot,#cRing{display:none}}
+
+/* ============ CANVAS + GRAIN ============ */
+#gl{position:fixed;inset:0;z-index:0}
+.grain{position:fixed;inset:-100%;z-index:1;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .55s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(2%,2%)}}
+main{position:relative;z-index:2}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(5,5,5,.6);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-mark{font-family:var(--display);font-weight:800;font-size:19px;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.nav-mark i{font-style:normal;color:var(--data)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--dim);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--data)}
+.nav-cta{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#04121C!important;background:var(--data);padding:11px 20px;border-radius:100px;text-decoration:none;
+  transition:transform .3s,opacity .3s}
+.nav-cta:hover{opacity:.85}
+@media(max-width:880px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:170px 0 120px}
+.hero-status{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--data);display:flex;align-items:center;gap:12px;margin-bottom:42px}
+.hero-status::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--success);
+  box-shadow:0 0 12px var(--success);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-family:var(--display);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(34px,5.6vw,76px);line-height:1.06}
+.hero h1 .hl{display:block;overflow:hidden}
+.hero h1 .hl>span{display:block}
+.hero h1 .soft{color:var(--dim);font-weight:600}
+.hero h1 .key{color:var(--data)}
+.hero-sub{max-width:560px;margin-top:36px;font-size:clamp(16px,1.8vw,19px);color:var(--dim)}
+.hero-sub strong{color:#fff;font-weight:500}
+.hero-cta{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  padding:18px 32px;border-radius:100px;display:inline-flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;will-change:transform}
+.btn span{position:relative;z-index:1;transition:color .35s}
+.btn-solid{color:#04121C;background:var(--data)}
+.btn-solid:hover{box-shadow:0 0 34px rgba(125,211,252,.35)}
+.btn-ghost{color:#fff;border:1px solid var(--line-strong);backdrop-filter:blur(6px)}
+.btn-ghost::after{content:'';position:absolute;inset:0;background:var(--data);border-radius:100px;
+  transform:translateY(102%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.btn-ghost:hover::after{transform:none}
+.btn-ghost:hover span{color:#04121C}
+.hero-foot{position:absolute;bottom:34px;left:0;right:0}
+.hero-foot .wrap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.cue{display:flex;align-items:center;gap:12px}
+.cue::after{content:'';width:56px;height:1px;background:linear-gradient(90deg,var(--data),transparent);
+  animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleX(.3);transform-origin:left;opacity:.4}50%{transform:scaleX(1);opacity:1}}
+
+/* ============ SECTION HEADS ============ */
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--data);
+  margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:'';width:34px;height:1px;background:var(--data)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.8vw,60px);line-height:1.04;letter-spacing:-.025em}
+h2 .soft{color:var(--dim);font-weight:600}
+.sec-head{margin-bottom:70px;max-width:820px}
+.sec-head p{margin-top:22px;color:var(--dim);max-width:560px}
+
+/* ============ PROBLEM WALL ============ */
+.pw-grid{display:grid;grid-template-columns:340px 1fr;gap:70px;align-items:start}
+.pw-status{position:sticky;top:120px;background:var(--glass-soft);border:1px solid var(--line);
+  border-radius:18px;padding:30px;backdrop-filter:blur(10px)}
+.pw-status-k{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.pw-status-v{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.01em;color:var(--fail);transition:color .5s}
+.pw-status.ok .pw-status-v{color:var(--success)}
+.pw-meter{height:4px;background:var(--line);border-radius:4px;margin-top:22px;overflow:hidden}
+.pw-meter span{display:block;height:100%;width:0%;border-radius:4px;
+  background:linear-gradient(90deg,var(--fail),var(--success));transition:width .6s cubic-bezier(.16,1,.3,1)}
+.pw-count{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:14px;letter-spacing:.1em}
+.pw-list{display:flex;flex-direction:column;gap:18px}
+.p-card{border:1px solid rgba(248,113,113,.3);border-radius:18px;padding:32px 34px;
+  background:rgba(248,113,113,.04);position:relative;overflow:hidden;
+  transition:border-color .6s,background .6s;min-height:118px}
+.p-card .p-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--fail);transition:color .5s;display:flex;align-items:center;gap:8px}
+.p-card .p-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-card h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,27px);
+  letter-spacing:-.015em;margin-top:12px;position:relative}
+.p-card .fix{font-size:14.5px;color:var(--dim);margin-top:10px;max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .7s cubic-bezier(.16,1,.3,1),opacity .7s}
+.p-card.stable{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.04)}
+.p-card.stable .p-tag{color:var(--success)}
+.p-card.stable .fix{max-height:90px;opacity:1}
+.p-card .glitch-layer{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(248,113,113,.05) 2px 3px)}
+.p-card:not(.stable) .glitch-layer{opacity:1;animation:scan 2.4s linear infinite}
+@keyframes scan{to{transform:translateY(8px)}}
+.p-card:not(.stable) h3{animation:jitter 3.2s steps(2) infinite}
+@keyframes jitter{0%,92%,100%{transform:none;text-shadow:none}
+  93%{transform:translateX(-2px);text-shadow:2px 0 rgba(248,113,113,.55),-2px 0 rgba(125,211,252,.5)}
+  95%{transform:translateX(2px);text-shadow:-2px 0 rgba(248,113,113,.55),2px 0 rgba(125,211,252,.5)}
+  97%{transform:none;text-shadow:none}}
+@media(max-width:900px){.pw-grid{grid-template-columns:1fr}.pw-status{position:static}}
+
+/* ============ SYSTEM ENGINE ============ */
+.engine-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:stretch}
+.engine{position:relative;min-height:560px;border:1px solid var(--line);border-radius:24px;
+  background:radial-gradient(560px 380px at 50% 50%,rgba(125,211,252,.05),transparent),var(--glass-soft);
+  overflow:hidden}
+#engineSvg{position:absolute;inset:0;width:100%;height:100%}
+#engineSvg line{stroke:rgba(125,211,252,.18);stroke-width:1;stroke-dasharray:4 7;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.node{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  background:rgba(14,17,23,.85);border:1px solid var(--line);border-radius:100px;
+  padding:11px 18px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px);
+  transition:color .3s,border-color .3s,box-shadow .3s,transform .3s}
+.node:hover,.node.active{color:var(--data);border-color:var(--data);
+  box-shadow:0 0 22px rgba(125,211,252,.25);transform:translate(-50%,-50%) scale(1.07)}
+.node-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:148px;height:148px;border-radius:50%;border:1px solid rgba(125,211,252,.4);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--data);
+  background:radial-gradient(circle,rgba(125,211,252,.12),rgba(14,17,23,.9));
+  box-shadow:0 0 50px rgba(125,211,252,.14)}
+.node-core::after{content:'';position:absolute;inset:-16px;border-radius:50%;
+  border:1px dashed rgba(125,211,252,.22);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.engine-panel{border:1px solid var(--line);border-radius:24px;background:var(--glass-soft);
+  backdrop-filter:blur(10px);padding:42px}
+.ep-k{font-family:var(--mono);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint)}
+.ep-title{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.02em;margin:10px 0 30px;color:var(--data)}
+.ep-row{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:18px}
+.ep-row b{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:500;padding-top:3px}
+.ep-row span{font-size:15px;color:var(--dim)}
+.ep-row.hotrow span{color:#fff}
+.ep-row.hotrow b{color:var(--data)}
+@media(max-width:980px){
+  .engine-grid{grid-template-columns:1fr}
+  .engine{min-height:0;padding:30px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  #engineSvg,.node-core{display:none}
+  .node{position:static;transform:none}
+  .node:hover,.node.active{transform:none}
+}
+
+/* ============ IMPACT ============ */
+.impact{padding:160px 0}
+.imp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}
+.imp{padding:54px 30px 54px 0;border-bottom:1px solid var(--line)}
+.imp+.imp{padding-left:30px;border-left:1px solid var(--line)}
+.imp-num{font-family:var(--display);font-weight:800;font-size:clamp(38px,4.4vw,60px);
+  letter-spacing:-.03em;line-height:1;color:#fff}
+.imp-num .u{color:var(--data)}
+.imp-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);margin-top:16px;line-height:1.8}
+@media(max-width:1020px){.imp-grid{grid-template-columns:1fr 1fr}.imp{padding-left:0!important;border-left:none!important}
+  .imp:nth-child(even){padding-left:30px!important;border-left:1px solid var(--line)!important}}
+@media(max-width:560px){.imp-grid{grid-template-columns:1fr}.imp{padding-left:0!important;border-left:none!important}}
+
+/* ============ CASE STUDIES ============ */
+.cs-section{padding:140px 0 0}
+.cs-wrap{overflow:hidden}
+.cs-track{display:flex;flex-direction:column;gap:26px;padding:0 30px 140px}
+.cs-spacer{display:none}
+.cs-panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;
+  padding:clamp(36px,4.5vw,64px);position:relative;overflow:hidden}
+.cs-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--data),transparent);opacity:.6}
+.cs-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--data);margin-bottom:26px}
+.cs-panel h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.2vw,44px);letter-spacing:-.025em;line-height:1.06}
+.cs-cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:40px}
+.cs-block b{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);font-weight:500;display:block;margin-bottom:12px}
+.cs-block p{color:var(--dim);font-size:15.5px}
+.cs-result{display:flex;gap:44px;margin-top:44px;flex-wrap:wrap;align-items:flex-end}
+.cs-big{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,66px);letter-spacing:-.03em;line-height:1;color:var(--data)}
+.cs-big small{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:block;margin-top:12px;font-weight:400}
+.cs-arrow{color:var(--faint);font-size:30px;line-height:1;padding-bottom:30px}
+@media(max-width:760px){.cs-cols{grid-template-columns:1fr}}
+/* desktop horizontal mode */
+body.cs-h .cs-track{flex-direction:row;gap:0;padding:0 0 0 0;width:max-content}
+body.cs-h .cs-panel{width:78vw;max-width:1080px;margin-right:4vw;flex-shrink:0;align-self:center}
+body.cs-h .cs-spacer{display:block;width:11vw;flex-shrink:0}
+body.cs-h .cs-wrap{padding-bottom:0}
+
+/* ============ TOOLKIT ============ */
+.tools{display:flex;flex-wrap:wrap;gap:16px;max-width:980px}
+.tool{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:16px 26px;border-radius:100px;border:1px solid var(--line);color:var(--dim);
+  background:var(--glass-soft);backdrop-filter:blur(8px);
+  transition:color .3s,border-color .3s,box-shadow .3s,transform .3s}
+.tool:hover{color:var(--data);border-color:var(--data);box-shadow:0 0 24px rgba(125,211,252,.18);transform:translateY(-4px)}
+
+/* ============ INDUSTRIES ============ */
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ind{border:1px solid var(--line);border-radius:18px;padding:30px 26px;background:var(--glass-soft);
+  transition:border-color .35s,transform .35s}
+.ind:hover{border-color:rgba(125,211,252,.45);transform:translateY(-5px)}
+.ind b{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--data);font-weight:500}
+.ind h3{font-family:var(--display);font-weight:700;font-size:19px;margin-top:12px;letter-spacing:-.01em}
+.ind p{font-size:13.5px;color:var(--dim);margin-top:8px;line-height:1.6}
+@media(max-width:980px){.ind-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ind-grid{grid-template-columns:1fr}}
+
+/* ============ HOW I WORK ============ */
+.how{position:relative}
+.how-line{position:absolute;left:0;right:0;top:34px;height:1px;background:var(--line)}
+.how-line span{display:block;height:100%;width:0%;background:var(--data);box-shadow:0 0 14px rgba(125,211,252,.5)}
+.how-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:30px;position:relative}
+.how-step{padding-top:70px;position:relative}
+.how-step::before{content:'';position:absolute;top:27px;left:0;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--line-strong);transition:border-color .4s,box-shadow .4s,background .4s}
+.how-step.lit::before{border-color:var(--data);background:var(--data);box-shadow:0 0 16px rgba(125,211,252,.6)}
+.how-step b{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase;font-weight:500}
+.how-step h3{font-family:var(--display);font-weight:700;font-size:23px;margin-top:10px;letter-spacing:-.015em}
+.how-step p{font-size:14px;color:var(--dim);margin-top:10px;line-height:1.65}
+@media(max-width:980px){.how-grid{grid-template-columns:1fr}.how-line{display:none}
+  .how-step{padding-top:0;padding-left:34px}
+  .how-step::before{top:7px}}
+
+/* ============ TIMELINE TUNNEL ============ */
+.tunnel-sec{padding:140px 0}
+.tunnel{position:relative}
+.tn-item{border-left:1px solid var(--line);padding:0 0 56px 40px;position:relative}
+.tn-item:last-child{padding-bottom:0}
+.tn-item::before{content:'';position:absolute;left:-8px;top:6px;width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--data)}
+.tn-item b{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--data);font-weight:500}
+.tn-item h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,36px);letter-spacing:-.02em;margin-top:10px}
+.tn-item p{color:var(--dim);max-width:640px;margin-top:10px;font-size:15.5px}
+/* desktop tunnel mode */
+.tunnel-stage{display:none}
+body.tunnel-on .tunnel-list{display:none}
+body.tunnel-on .tunnel-stage{display:flex;height:100vh;align-items:center;justify-content:center;position:relative;perspective:900px}
+.ts-item{position:absolute;text-align:center;will-change:transform,opacity;opacity:0}
+.ts-item b{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--data);font-weight:500}
+.ts-item h3{font-family:var(--display);font-weight:800;font-size:clamp(34px,5.4vw,72px);letter-spacing:-.03em;margin-top:16px}
+.ts-item p{color:var(--dim);max-width:520px;margin:18px auto 0;font-size:16px}
+.ts-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ts-rings i{position:absolute;border:1px solid rgba(125,211,252,.1);border-radius:50%}
+
+/* ============ THOUGHTS ============ */
+.th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.th{border:1px solid var(--line);border-radius:20px;padding:34px 30px;background:var(--glass-soft);
+  transition:border-color .35s,transform .35s;position:relative;overflow:hidden}
+.th::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--data),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.th:hover{border-color:var(--line-strong);transform:translateY(-5px)}
+.th:hover::after{transform:none}
+.th b{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--data);text-transform:uppercase;font-weight:500}
+.th h3{font-family:var(--display);font-weight:700;font-size:20px;margin-top:14px;letter-spacing:-.01em;line-height:1.25}
+.th p{font-size:14px;color:var(--dim);margin-top:12px;line-height:1.65}
+@media(max-width:920px){.th-grid{grid-template-columns:1fr}}
+
+/* ============ FINAL CTA ============ */
+.cta-sec{padding:200px 0 160px;text-align:center}
+.cta-sec h2{font-size:clamp(38px,6.6vw,92px);letter-spacing:-.035em;line-height:1.02}
+.cta-sec h2 .key{color:var(--data)}
+.cta-sub{color:var(--dim);max-width:540px;margin:30px auto 0;font-size:17px}
+.cta-row{display:flex;gap:18px;justify-content:center;margin-top:54px;flex-wrap:wrap}
+.cta-mail{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--dim);margin-top:46px}
+.cta-mail a{color:var(--data);text-decoration:none}
+.cta-mail a:hover{text-decoration:underline}
+
+footer{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:10px;
+  letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.foot-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--faint);text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--data)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="pre">
+  <div class="pre-mark">DK<i>.</i></div>
+  <div class="pre-track"><span id="preBar"></span></div>
+  <div class="pre-status" id="preStatus">Initialising system</div>
+</div>
+
+<div id="cDot"></div><div id="cRing"></div>
+<canvas id="gl"></canvas>
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-mark" data-hot>DK<i>.</i></a>
+    <div class="nav-links">
+      <a href="#problems" data-hot>Problems</a>
+      <a href="#system" data-hot>System</a>
+      <a href="#impact" data-hot>Impact</a>
+      <a href="#work" data-hot>Case Studies</a>
+      <a href="#process" data-hot>Process</a>
+      <a href="#contact" class="nav-cta" data-hot data-magnet>Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- 1 · HERO -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-status" data-intro>System online · Mumbai, India</div>
+    <h1 id="heroH">
+      <span class="hl"><span class="soft">Every business has challenges.</span></span>
+      <span class="hl"><span class="soft">My role is simple.</span></span>
+      <span class="hl"><span>Identify the problem.</span></span>
+      <span class="hl"><span>Design the solution.</span></span>
+      <span class="hl"><span class="key">Build the system that solves it.</span></span>
+    </h1>
+    <p class="hero-sub" data-intro>Business consultant specialising in <strong>strategy, operations, automation, dashboards and scalable systems</strong>.</p>
+    <div class="hero-cta" data-intro>
+      <a href="#contact" class="btn btn-solid" data-hot data-magnet><span>Build your next growth system</span></a>
+      <a href="#impact" class="btn btn-ghost" data-hot data-magnet><span>View impact</span></a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <span class="cue">Scroll</span>
+      <span>Devraj Kadam · Business Consultant</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PROBLEM WALL -->
+<section id="problems">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">01 · The Problem Wall</div>
+      <h2 data-reveal>Most businesses are not short of effort.<br><span class="soft">They are short of systems.</span></h2>
+      <p data-reveal>Scroll through the failures below and watch what happens when a framework is applied to each one.</p>
+    </div>
+    <div class="pw-grid">
+      <div class="pw-status" id="pwStatus">
+        <div class="pw-status-k">System status</div>
+        <div class="pw-status-v" id="pwLabel">FAILURE DETECTED</div>
+        <div class="pw-meter"><span id="pwMeter"></span></div>
+        <div class="pw-count"><span id="pwCount">0</span> / 6 issues resolved</div>
+      </div>
+      <div class="pw-list">
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 01</span></div>
+          <h3>Disconnected teams</h3>
+          <p class="fix">Resolved with a single source of truth: shared trackers and cross functional ticketing that ends the email and WhatsApp relay race.</p>
+        </div>
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 02</span></div>
+          <h3>Poor visibility</h3>
+          <p class="fix">Resolved with live management dashboards: owners see revenue, operations and bottlenecks in one screen, updated automatically.</p>
+        </div>
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 03</span></div>
+          <h3>Manual processes</h3>
+          <p class="fix">Resolved with end to end workflow automation that removes repetitive handoffs and the errors that come with them.</p>
+        </div>
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 04</span></div>
+          <h3>No accountability</h3>
+          <p class="fix">Resolved with structured task systems: every action has an owner, a status and a deadline that managers can actually see.</p>
+        </div>
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 05</span></div>
+          <h3>No reliable data</h3>
+          <p class="fix">Resolved with data governance: clean inputs, defined KPIs and reporting the leadership team can trust on the first read.</p>
+        </div>
+        <div class="p-card" data-pcard>
+          <div class="glitch-layer"></div>
+          <div class="p-tag"><span class="t-bad">Fault 06</span></div>
+          <h3>Scaling chaos</h3>
+          <p class="fix">Resolved with operating model design: processes and systems built to absorb 3x the volume before you hire a single extra person.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SYSTEM THINKING ENGINE -->
+<section id="system">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">02 · The System Thinking Engine</div>
+      <h2 data-reveal>Your business is one system.<br><span class="soft">I work on the whole thing.</span></h2>
+      <p data-reveal>Hover over a department to see where the bottlenecks usually hide, and what a well built system unlocks.</p>
+    </div>
+    <div class="engine-grid">
+      <div class="engine" id="engine" data-reveal>
+        <svg id="engineSvg"></svg>
+        <div class="node-core">Operating<br>System</div>
+      </div>
+      <div class="engine-panel" data-reveal>
+        <div class="ep-k">Department</div>
+        <div class="ep-title" id="epTitle">Operations</div>
+        <div class="ep-row"><b>Inputs</b><span id="epIn"></span></div>
+        <div class="ep-row"><b>Outputs</b><span id="epOut"></span></div>
+        <div class="ep-row hotrow"><b>Bottleneck</b><span id="epBot"></span></div>
+        <div class="ep-row"><b>KPIs</b><span id="epKpi"></span></div>
+        <div class="ep-row hotrow"><b>Automation</b><span id="epAuto"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · IMPACT -->
+<section class="impact" id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">03 · Impact</div>
+      <h2 data-reveal>Measured in outcomes,<br><span class="soft">not deliverables.</span></h2>
+    </div>
+    <div class="imp-grid" data-reveal>
+      <div class="imp"><div class="imp-num">&#8377;<span class="cnt" data-n="18">18</span><span class="u"> Cr+</span></div><div class="imp-label">Revenue impact delivered</div></div>
+      <div class="imp"><div class="imp-num"><span class="cnt" data-n="50">50</span><span class="u">+</span></div><div class="imp-label">Systems and dashboards built</div></div>
+      <div class="imp"><div class="imp-num"><span class="cnt" data-n="15">15</span><span class="u">+</span></div><div class="imp-label">Industries served</div></div>
+      <div class="imp"><div class="imp-num"><span class="cnt" data-n="3">3</span><span class="u">x</span></div><div class="imp-label">Operational scale, zero added headcount</div></div>
+      <div class="imp"><div class="imp-num"><span class="cnt" data-n="82">82</span><span class="u">%</span></div><div class="imp-label">Efficiency improvement delivered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CASE STUDY UNIVERSE -->
+<section class="cs-section" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">04 · Case Study Universe</div>
+      <h2 data-reveal>Three problems.<br><span class="soft">Three systems. Three results.</span></h2>
+    </div>
+  </div>
+  <div class="cs-wrap" id="csWrap">
+    <div class="cs-track" id="csTrack">
+      <div class="cs-spacer"></div>
+      <div class="cs-panel">
+        <div class="cs-id">Case Study 01 · Healthcare Diagnostics</div>
+        <h3>A diagnostics business that needed to scale revenue, fast.</h3>
+        <div class="cs-cols">
+          <div class="cs-block"><b>Challenge</b><p>Revenue plateaued at &#8377;3.6 Cr with no forward visibility. Growth decisions were being made on instinct rather than data.</p></div>
+          <div class="cs-block"><b>Solution</b><p>Operating model redesign, KPI governance across every function, and automated Power BI forecasting dashboards leadership could act on weekly.</p></div>
+        </div>
+        <div class="cs-result">
+          <div class="cs-big">&#8377;3.6 Cr<small>Starting point</small></div>
+          <div class="cs-arrow">&#8594;</div>
+          <div class="cs-big">&#8377;10 Cr<small>11 months later</small></div>
+          <div class="cs-big">+186%<small>Revenue growth</small></div>
+        </div>
+      </div>
+      <div class="cs-panel">
+        <div class="cs-id">Case Study 02 · Manufacturing</div>
+        <h3>A corrugated box manufacturer drowning in operational bottlenecks.</h3>
+        <div class="cs-cols">
+          <div class="cs-block"><b>Challenge</b><p>Every order moved through manual handoffs across sales, design, logistics and production. Escalations needed HOD level intervention.</p></div>
+          <div class="cs-block"><b>Solution</b><p>An automated lead to dispatch ERP workflow with a cross functional ticketing system, removing 60% of manual handoffs entirely.</p></div>
+        </div>
+        <div class="cs-result">
+          <div class="cs-big">3x<small>Volume scaled</small></div>
+          <div class="cs-big">0<small>Additional headcount</small></div>
+          <div class="cs-big">&#8377;8 Cr<small>Revenue impact</small></div>
+        </div>
+      </div>
+      <div class="cs-panel">
+        <div class="cs-id">Case Study 03 · NGO Transformation</div>
+        <h3>A social organisation whose execution could not keep up with its mission.</h3>
+        <div class="cs-cols">
+          <div class="cs-block"><b>Challenge</b><p>Backend execution was inconsistent and untracked, limiting how many projects the organisation could credibly take on.</p></div>
+          <div class="cs-block"><b>Solution</b><p>A full data governance redesign: clean structures, defined ownership and reporting that made execution measurable.</p></div>
+        </div>
+        <div class="cs-result">
+          <div class="cs-big">82%<small>Efficiency improvement</small></div>
+          <div class="cs-big">41<small>Projects delivered FY 24-25</small></div>
+        </div>
+      </div>
+      <div class="cs-spacer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">05 · The Toolkit</div>
+      <h2 data-reveal>Tools are vehicles.<br><span class="soft">Outcomes are the destination.</span></h2>
+    </div>
+    <div class="tools" data-reveal>
+      <span class="tool" data-hot>Systems</span><span class="tool" data-hot>Dashboards</span><span class="tool" data-hot>Automation</span><span class="tool" data-hot>Power BI</span><span class="tool" data-hot>Apps Script</span><span class="tool" data-hot>Python</span><span class="tool" data-hot>SQL</span><span class="tool" data-hot>ERP</span><span class="tool" data-hot>CRM</span><span class="tool" data-hot>Process Design</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · INDUSTRY NETWORK -->
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">06 · Industry Network</div>
+      <h2 data-reveal>Principles transfer.<br><span class="soft">Industries change.</span></h2>
+      <p data-reveal>The same systems thinking has now been applied across more than fifteen industries.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind" data-reveal data-hot><b>Cluster 01</b><h3>Manufacturing</h3><p>ERP workflows, dispatch systems and production visibility.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 02</b><h3>Healthcare</h3><p>Operating models, KPI governance and revenue forecasting.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 03</b><h3>Social Sector</h3><p>Data governance and execution frameworks at scale.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 04</b><h3>Logistics</h3><p>Diagnostics and reporting structures for multi market operators.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 05</b><h3>Trading</h3><p>Order to delivery visibility across international supply chains.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 06</b><h3>Retail and FMCG</h3><p>Task systems and accountability structures for fast moving teams.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 07</b><h3>Professional Services</h3><p>MIS reporting and executive communication frameworks.</p></div>
+      <div class="ind" data-reveal data-hot><b>Cluster 08</b><h3>And beyond</h3><p>Fifteen plus industries, one repeatable systems approach.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · HOW I WORK -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">07 · How I Work</div>
+      <h2 data-reveal>A framework,<br><span class="soft">not a guess.</span></h2>
+    </div>
+    <div class="how">
+      <div class="how-line"><span id="howFill"></span></div>
+      <div class="how-grid">
+        <div class="how-step" data-step><b>Step 1</b><h3>Diagnose</h3><p>Map the business as a system. Find where value leaks: process, data or people.</p></div>
+        <div class="how-step" data-step><b>Step 2</b><h3>Design</h3><p>Architect the operating model, workflows and KPIs before a single tool is chosen.</p></div>
+        <div class="how-step" data-step><b>Step 3</b><h3>Build</h3><p>Ship the systems: automation, dashboards, trackers, tested with the people who use them.</p></div>
+        <div class="how-step" data-step><b>Step 4</b><h3>Optimise</h3><p>Measure against the KPIs, remove friction and tune the system in the real world.</p></div>
+        <div class="how-step" data-step><b>Step 5</b><h3>Scale</h3><p>Grow volume on the same engine. The system absorbs growth so headcount does not have to.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · TIMELINE -->
+<section class="tunnel-sec" id="journey">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">08 · The Journey</div>
+      <h2 data-reveal>From selling solutions<br><span class="soft">to building them.</span></h2>
+    </div>
+    <div class="tunnel">
+      <div class="tunnel-list">
+        <div class="tn-item" data-reveal><b>Phase 01</b><h3>Business Development</h3><p>Three years on the commercial front line at Firstsource and Mercadeo, learning how revenue is actually made.</p></div>
+        <div class="tn-item" data-reveal><b>Phase 02</b><h3>Consultative Selling</h3><p>85% of annual targets in year one. Client onboarding, UAT coordination and handovers built the delivery instinct.</p></div>
+        <div class="tn-item" data-reveal><b>Phase 03</b><h3>Strategy Consulting</h3><p>On site diagnostics in Muscat with Universal Hunt: operating model gaps, quantified business cases, executive buy in.</p></div>
+        <div class="tn-item" data-reveal><b>Phase 04</b><h3>Systems Transformation</h3><p>At Altus Corp: operating models, KPI governance, automation and dashboards across healthcare, manufacturing, trading and the social sector.</p></div>
+        <div class="tn-item" data-reveal><b>Phase 05</b><h3>Business Impact</h3><p>&#8377;18 Cr in revenue impact and counting, with every engagement leaving a system behind.</p></div>
+      </div>
+      <div class="tunnel-stage" id="tunnelStage">
+        <div class="ts-rings" id="tsRings"></div>
+        <div class="ts-item"><b>Phase 01</b><h3>Business Development</h3><p>Three years on the commercial front line, learning how revenue is actually made.</p></div>
+        <div class="ts-item"><b>Phase 02</b><h3>Consultative Selling</h3><p>85% of annual targets in year one, with onboarding, UAT and handovers building the delivery instinct.</p></div>
+        <div class="ts-item"><b>Phase 03</b><h3>Strategy Consulting</h3><p>On site diagnostics in Oman: operating model gaps, quantified business cases, executive buy in.</p></div>
+        <div class="ts-item"><b>Phase 04</b><h3>Systems Transformation</h3><p>Operating models, KPI governance, automation and dashboards across four sectors at Altus Corp.</p></div>
+        <div class="ts-item"><b>Phase 05</b><h3>Business Impact</h3><p>&#8377;18 Cr in revenue impact and counting, with every engagement leaving a system behind.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · THOUGHTS -->
+<section id="thoughts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">09 · Thoughts</div>
+      <h2 data-reveal>How I think<br><span class="soft">about growth.</span></h2>
+    </div>
+    <div class="th-grid">
+      <div class="th" data-reveal data-hot><b>Insight 01</b><h3>Scaling without headcount</h3><p>Hiring is the most expensive way to solve a process problem. Build the system first, then hire for judgement, not for throughput.</p></div>
+      <div class="th" data-reveal data-hot><b>Insight 02</b><h3>Data driven decisions</h3><p>A dashboard nobody trusts is decoration. Data governance comes before visualisation, always.</p></div>
+      <div class="th" data-reveal data-hot><b>Insight 03</b><h3>Operational excellence</h3><p>Excellence is not heroics. It is a boring, reliable system that produces the same quality on a Tuesday afternoon as it does during a crisis.</p></div>
+      <div class="th" data-reveal data-hot><b>Insight 04</b><h3>Automation strategy</h3><p>Automate the workflow, not the chaos. A bad process made faster is just bad outcomes delivered sooner.</p></div>
+      <div class="th" data-reveal data-hot><b>Insight 05</b><h3>Growth systems</h3><p>Revenue is a lagging indicator of system quality. Fix visibility, accountability and flow, and growth follows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FINAL CTA -->
+<section class="cta-sec" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center" data-reveal>10 · Start Here</div>
+    <h2 data-reveal>Your next bottleneck is<br>already costing you money.<br><span class="key">Let's find it.</span></h2>
+    <p class="cta-sub" data-reveal>One conversation is usually enough to identify where your business is leaking time, money or both.</p>
+    <div class="cta-row" data-reveal>
+      <a href="mailto:devrajk@gmail.com" class="btn btn-solid" data-hot data-magnet><span>Build your next growth system</span></a>
+      <a href="https://www.linkedin.com/in/dk-226397235/" target="_blank" rel="noopener" class="btn btn-ghost" data-hot data-magnet><span>Connect on LinkedIn</span></a>
+    </div>
+    <div class="cta-mail" data-reveal><a href="mailto:devrajk@gmail.com" data-hot>devrajk@gmail.com</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Devraj Kadam · Business Consultant · Mumbai</span>
+    <span><a href="https://www.linkedin.com/in/dk-226397235/" target="_blank" rel="noopener" data-hot>LinkedIn</a> · <a href="mailto:devrajk@gmail.com" data-hot>Email</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hasGsap=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(hasGsap)gsap.registerPlugin(ScrollTrigger);
+
+/* ============ PRELOADER ============ */
+var pre=document.getElementById('pre'),preBar=document.getElementById('preBar'),
+    preStatus=document.getElementById('preStatus'),
+    msgs=['Initialising system','Loading frameworks','Connecting modules','System online'],
+    pv=0,mi=0;
+var preIv=setInterval(function(){
+  pv+=Math.random()*15+6;if(pv>100)pv=100;
+  preBar.style.transform='scaleX('+(pv/100)+')';
+  var ni=Math.min(Math.floor(pv/26),3);
+  if(ni!==mi){mi=ni;preStatus.textContent=msgs[mi];}
+  if(pv>=100){clearInterval(preIv);
+    setTimeout(function(){pre.classList.add('done');heroIntro();},reduce?50:380);}
+},reduce?8:120);
+
+/* ============ HERO INTRO ============ */
+function heroIntro(){
+  if(!hasGsap||reduce){return;}
+  gsap.from('#heroH .hl>span',{yPercent:115,duration:1.2,stagger:.12,ease:'power4.out'});
+  gsap.from('[data-intro]',{autoAlpha:0,y:24,duration:1,stagger:.14,delay:.5,ease:'power3.out'});
+}
+
+/* ============ THREE.JS · PARTICLE NETWORK -> OPERATING SYSTEM ============ */
+var morph={v:0};
+try{
+  var canvas=document.getElementById('gl'),
+      renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:true}),
+      DPR=Math.min(window.devicePixelRatio,1.5);
+  renderer.setPixelRatio(DPR);renderer.setSize(innerWidth,innerHeight);
+  var scene=new THREE.Scene(),
+      camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+  camera.position.z=10;
+  var group=new THREE.Group();scene.add(group);
+
+  var COLS=34,ROWS=20,N=COLS*ROWS,
+      chaos=new Float32Array(N*3),grid=new Float32Array(N*3),idx=0;
+  for(var r=0;r<ROWS;r++){
+    for(var c=0;c<COLS;c++){
+      var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rad=5+Math.random()*7;
+      chaos[idx]=rad*Math.sin(ph)*Math.cos(th);
+      chaos[idx+1]=rad*Math.sin(ph)*Math.sin(th);
+      chaos[idx+2]=rad*Math.cos(ph)-4;
+      grid[idx]=(c/(COLS-1)-.5)*13;
+      grid[idx+1]=(r/(ROWS-1)-.5)*7.2;
+      grid[idx+2]=Math.sin(c*.6)*Math.cos(r*.6)*.5;
+      idx+=3;
+    }
+  }
+  var pGeo=new THREE.BufferGeometry();
+  pGeo.setAttribute('position',new THREE.BufferAttribute(chaos.slice(),3));
+  pGeo.setAttribute('aChaos',new THREE.BufferAttribute(chaos,3));
+  pGeo.setAttribute('aGrid',new THREE.BufferAttribute(grid,3));
+  var pMat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uMorph:{value:0},uTime:{value:0},uDPR:{value:DPR}},
+    vertexShader:[
+      'attribute vec3 aChaos;attribute vec3 aGrid;',
+      'uniform float uMorph;uniform float uTime;uniform float uDPR;',
+      'void main(){',
+      'vec3 p=mix(aChaos,aGrid,uMorph);',
+      'p.z+=sin(uTime*.6+p.x*1.4+p.y)*mix(.6,.18,uMorph);',
+      'vec4 mv=modelViewMatrix*vec4(p,1.);',
+      'gl_PointSize=(2.6*uDPR)*(10./-mv.z);',
+      'gl_Position=projectionMatrix*mv;}'
+    ].join('\n'),
+    fragmentShader:[
+      'void main(){',
+      'float d=length(gl_PointCoord-.5);',
+      'float a=smoothstep(.5,.08,d);',
+      'gl_FragColor=vec4(vec3(.49,.827,.988),a*.85);}'
+    ].join('\n')
+  });
+  group.add(new THREE.Points(pGeo,pMat));
+
+  // line topology: horizontal neighbours + every 3rd vertical
+  var pairs=[];
+  for(var rr=0;rr<ROWS;rr++)for(var cc=0;cc<COLS-1;cc++){
+    var a=rr*COLS+cc;pairs.push(a,a+1);
+  }
+  for(var cc2=0;cc2<COLS;cc2+=3)for(var rr2=0;rr2<ROWS-1;rr2++){
+    var b=rr2*COLS+cc2;pairs.push(b,b+COLS);
+  }
+  var L=pairs.length,lChaos=new Float32Array(L*3),lGrid=new Float32Array(L*3);
+  for(var k=0;k<L;k++){
+    var src=pairs[k]*3;
+    lChaos[k*3]=chaos[src];lChaos[k*3+1]=chaos[src+1];lChaos[k*3+2]=chaos[src+2];
+    lGrid[k*3]=grid[src];lGrid[k*3+1]=grid[src+1];lGrid[k*3+2]=grid[src+2];
+  }
+  var lGeo=new THREE.BufferGeometry();
+  lGeo.setAttribute('position',new THREE.BufferAttribute(lChaos.slice(),3));
+  lGeo.setAttribute('aChaos',new THREE.BufferAttribute(lChaos,3));
+  lGeo.setAttribute('aGrid',new THREE.BufferAttribute(lGrid,3));
+  var lMat=new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{uMorph:{value:0},uTime:{value:0}},
+    vertexShader:[
+      'attribute vec3 aChaos;attribute vec3 aGrid;',
+      'uniform float uMorph;uniform float uTime;',
+      'void main(){',
+      'vec3 p=mix(aChaos,aGrid,uMorph);',
+      'p.z+=sin(uTime*.6+p.x*1.4+p.y)*mix(.6,.18,uMorph);',
+      'gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}'
+    ].join('\n'),
+    fragmentShader:[
+      'uniform float uMorph;',
+      'void main(){',
+      'float a=smoothstep(.25,1.,uMorph)*.16;',
+      'gl_FragColor=vec4(vec3(.49,.827,.988),a);}'
+    ].join('\n')
+  });
+  group.add(new THREE.LineSegments(lGeo,lMat));
+  group.rotation.x=-.42;
+
+  var tmx=0,tmy=0,smx=0,smy=0,clock=new THREE.Clock();
+  document.addEventListener('mousemove',function(e){
+    tmx=(e.clientX/innerWidth-.5);tmy=(e.clientY/innerHeight-.5);
+  });
+  addEventListener('resize',function(){
+    renderer.setSize(innerWidth,innerHeight);
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  });
+  function glLoop(){
+    if(!reduce)requestAnimationFrame(glLoop);
+    var t=clock.getElapsedTime();
+    smx+=(tmx-smx)*.04;smy+=(tmy-smy)*.04;
+    group.rotation.y=smx*.35;
+    group.rotation.x=-.42+smy*.22;
+    group.rotation.z=Math.sin(t*.05)*.03;
+    pMat.uniforms.uTime.value=t;pMat.uniforms.uMorph.value=morph.v;
+    lMat.uniforms.uTime.value=t;lMat.uniforms.uMorph.value=morph.v;
+    var sc=Math.min((window.scrollY||0)/innerHeight,1);
+    camera.position.z=10+sc*4;
+    canvas.style.opacity=String(1-sc*.55);
+    renderer.render(scene,camera);
+  }
+  glLoop();
+  // intro: chaos -> partial network
+  if(hasGsap&&!reduce){
+    gsap.to(morph,{v:.55,duration:4.2,ease:'power2.inOut',delay:.6});
+    // scroll: network completes into the operating system grid
+    gsap.to(morph,{v:1,ease:'none',
+      scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 30%',scrub:1}});
+  }else{morph.v=.8;renderer.render(scene,camera);}
+}catch(e){
+  document.getElementById('gl').style.background=
+    'radial-gradient(900px 600px at 70% 25%,rgba(125,211,252,.08),transparent),#050505';
+}
+
+/* ============ CURSOR ============ */
+var isTouch=window.matchMedia('(hover: none)').matches;
+if(!isTouch){
+  var dot=document.getElementById('cDot'),ring=document.getElementById('cRing'),
+      cx=innerWidth/2,cy=innerHeight/2,rx2=cx,ry2=cy;
+  document.addEventListener('mousemove',function(e){
+    cx=e.clientX;cy=e.clientY;
+    dot.style.left=cx+'px';dot.style.top=cy+'px';
+  });
+  (function cl(){rx2+=(cx-rx2)*.18;ry2+=(cy-ry2)*.18;
+    ring.style.left=rx2+'px';ring.style.top=ry2+'px';requestAnimationFrame(cl);})();
+  document.addEventListener('mouseover',function(e){
+    if(e.target.closest('[data-hot]'))ring.classList.add('hot');else ring.classList.remove('hot');
+  });
+}
+
+/* ============ MAGNETIC ============ */
+if(!isTouch&&!reduce){
+  document.querySelectorAll('[data-magnet]').forEach(function(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.2+'px,'+(e.clientY-r.top-r.height/2)*.2+'px)';
+    });
+    el.addEventListener('mouseleave',function(){el.style.transform='';});
+  });
+}
+
+/* ============ NAV ============ */
+addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>50);
+},{passive:true});
+
+if(hasGsap){
+/* ============ REVEALS ============ */
+gsap.utils.toArray('[data-reveal]').forEach(function(el){
+  gsap.from(el,{autoAlpha:0,y:46,duration:1.1,ease:'power3.out',
+    scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+
+/* ============ PROBLEM WALL ============ */
+var resolved=0,cards=gsap.utils.toArray('[data-pcard]'),
+    pwLabel=document.getElementById('pwLabel'),
+    pwMeter=document.getElementById('pwMeter'),
+    pwCount=document.getElementById('pwCount'),
+    pwStatus=document.getElementById('pwStatus');
+function pwUpdate(){
+  pwCount.textContent=resolved;
+  pwMeter.style.width=(resolved/6*100)+'%';
+  if(resolved===6){pwLabel.textContent='ALL SYSTEMS OPERATIONAL';pwStatus.classList.add('ok');}
+  else if(resolved>0){pwLabel.textContent='REPAIRING SYSTEMS';pwStatus.classList.remove('ok');}
+  else{pwLabel.textContent='FAILURE DETECTED';pwStatus.classList.remove('ok');}
+}
+cards.forEach(function(card){
+  var tag=card.querySelector('.t-bad'),orig=tag.textContent;
+  ScrollTrigger.create({
+    trigger:card,start:'top 62%',
+    onEnter:function(){if(!card.classList.contains('stable')){
+      card.classList.add('stable');tag.textContent=orig.replace('Fault','Resolved');resolved++;pwUpdate();}},
+    onLeaveBack:function(){if(card.classList.contains('stable')){
+      card.classList.remove('stable');tag.textContent=orig;resolved--;pwUpdate();}}
+  });
+});
+
+/* ============ COUNTERS ============ */
+gsap.utils.toArray('.cnt').forEach(function(el){
+  var n=parseFloat(el.dataset.n),obj={v:0};
+  ScrollTrigger.create({trigger:el,start:'top 86%',once:true,
+    onEnter:function(){
+      if(reduce){el.textContent=n;return;}
+      gsap.to(obj,{v:n,duration:2,ease:'power3.out',
+        onUpdate:function(){el.textContent=Math.round(obj.v);}});
+    }});
+});
+
+/* ============ CASE STUDIES · horizontal on desktop ============ */
+var mm=gsap.matchMedia();
+mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)',function(){
+  document.body.classList.add('cs-h');
+  var track=document.getElementById('csTrack');
+  var getW=function(){return track.scrollWidth-innerWidth;};
+  var tween=gsap.to(track,{x:function(){return -getW();},ease:'none',
+    scrollTrigger:{trigger:'#csWrap',start:'top top',end:function(){return '+='+getW();},
+      scrub:1,pin:true,invalidateOnRefresh:true,anticipatePin:1}});
+  return function(){document.body.classList.remove('cs-h');gsap.set(track,{x:0});};
+});
+
+/* ============ HOW I WORK ============ */
+var steps=gsap.utils.toArray('[data-step]');
+ScrollTrigger.create({trigger:'#process .how',start:'top 75%',end:'bottom 55%',scrub:1,
+  onUpdate:function(self){
+    document.getElementById('howFill').style.width=(self.progress*100)+'%';
+    steps.forEach(function(s,i){
+      s.classList.toggle('lit',self.progress>=(i+0.5)/steps.length-0.1);
+    });
+  }});
+
+/* ============ TIMELINE TUNNEL · desktop ============ */
+mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)',function(){
+  document.body.classList.add('tunnel-on');
+  var rings=document.getElementById('tsRings');
+  rings.innerHTML='';
+  for(var i=0;i<5;i++){
+    var ring=document.createElement('i');
+    var s=220+i*190;
+    ring.style.width=s+'px';ring.style.height=s+'px';
+    rings.appendChild(ring);
+  }
+  var items=gsap.utils.toArray('#tunnelStage .ts-item'),
+      tl=gsap.timeline({scrollTrigger:{trigger:'#tunnelStage',start:'top top',
+        end:'+='+(items.length*90)+'%',scrub:1,pin:true}});
+  items.forEach(function(it,i){
+    tl.fromTo(it,{opacity:0,scale:.22,filter:'blur(10px)'},
+      {opacity:1,scale:1,filter:'blur(0px)',duration:1,ease:'power2.out'},i*1.6)
+      .to(it,{opacity:0,scale:2.6,filter:'blur(8px)',duration:.85,ease:'power2.in'},i*1.6+1.05);
+  });
+  tl.to('#tsRings i',{scale:1.6,opacity:0,duration:1.2,stagger:.1},(items.length-1)*1.6+1);
+  gsap.fromTo('#tsRings i',{scale:.7,opacity:0},{scale:1,opacity:1,stagger:.12,duration:1,
+    scrollTrigger:{trigger:'#tunnelStage',start:'top 80%'}});
+  return function(){document.body.classList.remove('tunnel-on');};
+});
+
+setTimeout(function(){ScrollTrigger.refresh();},900);
+setTimeout(function(){ScrollTrigger.refresh();},2600);
+}/* end hasGsap */
+
+/* ============ SYSTEM ENGINE ============ */
+var DEPTS=[
+ {name:'Sales',inp:'Leads, enquiries, market signals',out:'Orders, revenue, client commitments',bot:'Pipeline lives in personal notebooks and chat threads',kpi:'Conversion rate, pipeline value, cycle time',auto:'CRM workflows, automated follow ups, live pipeline dashboards'},
+ {name:'Operations',inp:'Orders, capacity, schedules',out:'Fulfilled work, on time delivery',bot:'Manual handoffs between teams with no single owner',kpi:'Throughput, turnaround time, error rate',auto:'Lead to dispatch workflows, ticketing, exception alerts'},
+ {name:'Finance',inp:'Invoices, costs, collections',out:'Cash flow, margins, forecasts',bot:'Month end reporting arrives too late to act on',kpi:'DSO, gross margin, cash conversion',auto:'Automated MIS, receivables trackers, forecast dashboards'},
+ {name:'Production',inp:'Raw material, capacity plans',out:'Finished goods, quality output',bot:'No live view of WIP, so planning runs on guesswork',kpi:'OEE, yield, schedule adherence',auto:'Production trackers, QC status systems, dispatch visibility'},
+ {name:'Management',inp:'Reports, escalations, market data',out:'Decisions, priorities, capital allocation',bot:'Decisions wait on data that someone has to compile by hand',kpi:'Decision lead time, plan vs actual',auto:'Owner dashboards: one screen, every function, updated live'},
+ {name:'Logistics',inp:'Dispatch plans, fleet, vendors',out:'Deliveries, proof of delivery',bot:'Status checking happens by phone call, order by order',kpi:'On time delivery, cost per shipment',auto:'Dispatch trackers, milestone alerts, vendor scorecards'},
+ {name:'Customer Success',inp:'Tickets, feedback, usage signals',out:'Retention, referrals, upsell',bot:'Issues surface only when a customer is already angry',kpi:'NPS, churn, resolution time',auto:'Ticket systems with ownership, SLAs and escalation logic'}
+];
+var engine=document.getElementById('engine'),
+    svg=document.getElementById('engineSvg');
+function setPanel(d){
+  document.getElementById('epTitle').textContent=d.name;
+  document.getElementById('epIn').textContent=d.inp;
+  document.getElementById('epOut').textContent=d.out;
+  document.getElementById('epBot').textContent=d.bot;
+  document.getElementById('epKpi').textContent=d.kpi;
+  document.getElementById('epAuto').textContent=d.auto;
+}
+var nodes=[];
+DEPTS.forEach(function(d,i){
+  var n=document.createElement('div');
+  n.className='node';n.textContent=d.name;n.setAttribute('data-hot','');
+  n.addEventListener('mouseenter',function(){activate(i);});
+  n.addEventListener('click',function(){activate(i);});
+  engine.appendChild(n);nodes.push(n);
+});
+function activate(i){
+  nodes.forEach(function(n,j){n.classList.toggle('active',j===i);});
+  setPanel(DEPTS[i]);
+}
+function layoutEngine(){
+  if(innerWidth<=980)return;
+  var w=engine.clientWidth,h=engine.clientHeight,
+      cxE=w/2,cyE=h/2,Rx=Math.min(w*.36,330),Ry=Math.min(h*.36,210);
+  var lines='';
+  DEPTS.forEach(function(d,i){
+    var ang=-Math.PI/2+i*(Math.PI*2/DEPTS.length),
+        x=cxE+Math.cos(ang)*Rx,y=cyE+Math.sin(ang)*Ry;
+    nodes[i].style.left=x+'px';nodes[i].style.top=y+'px';
+    lines+='<line x1="'+cxE+'" y1="'+cyE+'" x2="'+x+'" y2="'+y+'"/>';
+  });
+  svg.innerHTML=lines;
+}
+layoutEngine();
+addEventListener('resize',layoutEngine);
+setTimeout(layoutEngine,600);
+activate(1);
+
+/* ============ ANCHORS ============ */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href');if(id==='#')return;
+    var el=document.querySelector(id);if(!el)return;
+    e.preventDefault();
+    var y=el.getBoundingClientRect().top+scrollY-10;
+    window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+  });
+});
+})();
+</script>
+</body>
+</html>
